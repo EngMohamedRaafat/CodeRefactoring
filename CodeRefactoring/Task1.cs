@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Reflection.Metadata;
 
 namespace CodeRefactoring
 {
@@ -13,27 +14,33 @@ namespace CodeRefactoring
     /// </summary>
     public class Task1
     {
+        private const int maxAttempts = 3;
+        private const string correctPassword = "password123";
         public int CurrentAttempt { get; private set; } = 0;
         public bool IsLockedOut { get; private set; }
 
         public bool Login(string password)
         {
-            if (!IsLockedOut)
-            {
-                if (password == "password123")
+            
+
+            if (IsLockedOut)
+                return false;
+
+            int remainingAttempts;
+                if (password == correctPassword)
                 {
                     Console.WriteLine("Login successful!");
                     return true;
                 }
-                else
-                {
+
                     CurrentAttempt++;
+                    remainingAttempts = maxAttempts - CurrentAttempt;
 
                     // check the remaining attempts
-                    if (3 - CurrentAttempt > 0)
+                    if (remainingAttempts > 0)
                     {
                         //print the remaining attempts
-                        Console.WriteLine("Invalid password. Remaining attempts: " + (3 - CurrentAttempt));
+                        Console.WriteLine("Invalid password. Remaining attempts: " + (remainingAttempts));
                     }
                     else
                     {
@@ -42,8 +49,6 @@ namespace CodeRefactoring
                     }
                     return false;
                 }
-            }
-            return false;
         }
     }
-}
+
